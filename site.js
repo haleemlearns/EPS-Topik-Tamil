@@ -59,14 +59,14 @@ if (navToggle && primaryNav) {
 
 function renderCountryCard(country) {
   return `<article class="word-card">
-    <img src="assets/chapter01/flags/${country.flag}.png" alt="${country.ta} நாட்டின் கொடி" loading="lazy">
+    <img src="../assets/chapter01/flags/${country.flag}.png" alt="${country.ta} நாட்டின் கொடி" loading="lazy">
     <div><span class="word-korean" lang="ko">${country.ko}</span><span class="word-tamil">${country.ta}</span><span class="word-english">${country.en}</span></div>
   </article>`;
 }
 
 function renderJobCard(job) {
   return `<article class="word-card">
-    <img src="assets/chapter01/jobs/${job.image}.png" alt="${job.ta} பணியைக் குறிக்கும் படம்" loading="lazy">
+    <img src="../assets/chapter01/jobs/${job.image}.png" alt="${job.ta} பணியைக் குறிக்கும் படம்" loading="lazy">
     <div><span class="word-korean" lang="ko">${job.ko}</span><span class="word-tamil">${job.ta}</span><span class="word-english">${job.en}</span></div>
   </article>`;
 }
@@ -101,7 +101,7 @@ async function configureAudio(card) {
   card.classList.add('is-loading');
   status.textContent = `${track} கோப்பைத் தேடுகிறது…`;
   for (const extension of audioExtensions) {
-    const path = `audio/chapter-01/${track}.${extension}`;
+    const path = `../audio/chapter-01/${track}.${extension}`;
     try {
       const response = await fetch(path, { method: 'HEAD', cache: 'no-store' });
       if (response.ok) {

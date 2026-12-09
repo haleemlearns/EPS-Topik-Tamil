@@ -1,20 +1,21 @@
 # EPS-Topik-Tamil
 
-தமிழ் வழியாக Korean கற்றுக்கொள்ள உதவும் EPS-TOPIK வளங்கள். இந்த repository-ல் **Chapter 01 · Self Introduction** இணையப் பாடமும், அதற்கான editable PowerPoint deck-மும் உள்ளன.
+தமிழ் பேசும் கற்றவர்களுக்கான EPS-TOPIK கொரிய மொழிக் கற்றல் திட்டம். முதன்மைப் பக்கம் திட்டத்தை அறிமுகப்படுத்துகிறது; பாடம் 01 தனிப் பக்கத்தில் உள்ளது. 60 அத்தியாயக் கற்றல் பாதை படிப்படியாக விரிவுபடுத்தப்படுவதற்காக அமைக்கப்பட்டுள்ளது.
 
-## Website — இணையப் பாடம்
+## Website — தளத்தை இயக்குவது
 
-- `index.html` — தமிழ் வழி பாடம்: அறிமுகம், இலக்கணம், சொற்கள், உரையாடல், வாசிப்பு/கேட்புப் பயிற்சி மற்றும் சுய அறிமுகம் அமைக்கும் கருவி
-- `site.css`, `site.js` — responsive வடிவமைப்பும் interaction-களும்
-- build step / npm install தேவையில்லை; browser-ல் நேரடியாக static website ஆக இயங்கும்.
+- `index.html` — landing page: About Us, Mission, Vision, 60-அத்தியாய roadmap, பாடம் 01 மற்றும் தொடர்பு வழி
+- `chapters/chapter-01.html` — தமிழ் வழி Chapter 01 பாடம், பயிற்சிகள் மற்றும் audio players
+- `landing.css`, `landing.js` — landing page வடிவமைப்பும் chapter roadmap-மும்
+- `site.css`, `site.js` — பாடப் பக்க வடிவமைப்பு, quiz-கள், சுய அறிமுகக் கருவி, audio player-கள்
 
-உங்கள் கணினியில் project folder-இல் terminal திறந்து:
+Build step / npm install தேவையில்லை. Audio file-களைத் தேடுவதற்கு local HTTP server வழியாகத் திறக்கவும்:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-பிறகு `http://localhost:8000` திறக்கவும். Audio file-களைத் தேடுவதற்காக local server வழியாகத் திறப்பது அவசியம்; `index.html`-ஐ file-ஆக நேரடியாக double-click செய்ய வேண்டாம்.
+பிறகு `http://localhost:8000` திறக்கவும். `index.html`-ஐ file-ஆக நேரடியாக double-click செய்ய வேண்டாம்; அப்படித் திறந்தால் browser audio file-களைத் தேட அனுமதிக்காமல் இருக்கலாம்.
 
 ## Audio — Track 28–32 சேர்ப்பது
 
@@ -34,15 +35,13 @@ File name-கள் lowercase-ஆக, கீழே உள்ளபடி இர�
 | `track31.mp3` | `잘 부탁드립니다` பயனுள்ள சொற்றொடர் |
 | `track32.mp3` | கேட்புப் பயிற்சி — கேள்விகள் 1–5 |
 
-MP3 பரிந்துரைக்கப்படுகிறது. Website `.mp3`, `.m4a`, `.ogg`, `.wav`, `.aac` extension-களையும் தேடும்; உதாரணமாக `track28.wav` என்ற பெயரும் ஏற்றுக்கொள்ளப்படும். File-களைச் சேர்த்த பிறகு website-ஐ refresh செய்து, அந்த track card-இல் Play அழுத்தவும். கோப்பு கிடைக்கவில்லை என்றால் சரியான folder/name-ஐக் காட்டும் செய்தி வரும்.
-
-Audio file-கள் இந்த repository-ல் சேர்க்கப்படவில்லை. உங்களிடம் பயன்படுத்த அனுமதி உள்ள track-களை மட்டும் வைக்கவும். ஒவ்வொரு track-க்கான வழிமுறைகள் `audio/chapter-01/README.md`-லுமுள்ளன.
+MP3 பரிந்துரைக்கப்படுகிறது. Website `.mp3`, `.m4a`, `.ogg`, `.wav`, `.aac` extension-களையும் தேடும்; உதாரணமாக `track28.wav` என்ற பெயரும் ஏற்றுக்கொள்ளப்படும். File-களைச் சேர்த்த பிறகு பாடப் பக்கத்தை refresh செய்து, அதற்குரிய player-இல் Play அழுத்தவும். ஒவ்வொரு track-க்கும் எந்தப் பகுதியில் இயக்க வேண்டும் என்பதையும் `audio/chapter-01/README.md` விளக்குகிறது.
 
 ## PowerPoint deck
 
 - `slides/EPS_TOPIK_Chapter_01_Self_Introduction.pptx` — 22-slide, 16:9 editable presentation
 - `scripts/build_chapter01_deck.py` — deck உருவாக்கும் Python script
-- `assets/chapter01/` — பாடத்திற்குப் பயன்படுத்தப்படும் visual assets
+- `assets/chapter01/` — பாடம் மற்றும் website-ல் பயன்படுத்தப்படும் visual assets
 
 Deck-ஐ மீண்டும் உருவாக்க:
 
@@ -50,3 +49,7 @@ Deck-ஐ மீண்டும் உருவாக்க:
 python -m pip install -r requirements.txt
 python scripts/build_chapter01_deck.py
 ```
+
+## தொடர்பு
+
+தற்போதைய Contact Us பொத்தான் project-இன் GitHub Issues பக்கத்திற்குச் செல்கிறது. மின்னஞ்சல் முகவரி அல்லது பிற தொடர்பு விவரங்கள் வழங்கப்பட்டால் பின்னர் சேர்க்கலாம்.
